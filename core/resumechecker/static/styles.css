@@ -1,0 +1,121 @@
+/* Global */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #f9fafc, #eef1f7);
+    margin: 0;
+    padding: 40px;
+    color: #333;
+}
+
+/* Center Card */
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.6s ease;
+}
+
+/* Title */
+.title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+/* Form */
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #444;
+}
+
+input[type="file"], select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    transition: border 0.2s ease;
+}
+
+input[type="file"]:focus, select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 123, 255, 0.4);
+}
+
+/* Result Box */
+.result-box {
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e3e6eb;
+}
+
+.result-box h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Tags */
+.tag-container {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.tag {
+    display: inline-block;
+    background: #e9eef7;
+    padding: 6px 12px;
+    margin: 4px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+.tag.purple {
+    background: #7b2ff7;
+    color: #fff;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

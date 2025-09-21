@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume ATS Checker</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Resume ATS Checker</h1>
+        <form method="POST" enctype="multipart/form-data" class="form-box">
+            {% csrf_token %}
+            <label for="job_description">Job Description</label>
+            <select name="job_description" required>
+                {% for job in jobs %}
+                    <option value="{{ job.id }}">{{ job.job_title }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Resume (PDF)</label>
+            <input type="file" name="resume" accept="application/pdf" required>
+
+            <button type="submit">Analyze Resume</button>
+        </form>
+
+        {% if result %}
+            <div class="result-box">
+                <h2>Analysis Result</h2>
+                <div class="result-grid">
+                    <p><strong>Rank:</strong> {{ result.rank }}</p>
+                    <p><strong>Total Experience:</strong> {{ result.total_experience }}</p>
+                </div>
+
+                <div>
+                    <strong>Skills</strong>
+                    <div class="tag-container">
+                        {% for skill in result.skills %}
+                            <span class="tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div>
+                    <strong>Project Categories</strong>
+                    <div class="tag-container purple-tags">
+                        {% for project in result.project_category %}
+                            <span class="tag purple">{{ project }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
